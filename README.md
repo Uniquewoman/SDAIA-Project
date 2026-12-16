@@ -61,11 +61,11 @@ flowchart LR
     P --> V[(FAISS vector store)]
     T --> V
     C --> V
-    P --> L[Groq: Llama 3.3 70B]
+    P --> L[Groq: GPT-OSS 120B]
     T --> L
     R --> L
     C --> L
-    G --> S[Groq: Llama 3.1 8B classifier]
+    G --> S[Groq: GPT-OSS 20B classifier]
     O --> M[(Execution logs)]
 ```
 
@@ -124,7 +124,7 @@ Results are exported to `test_results.csv`.
 ## Technologies
 
 - **LangGraph** for orchestration (state graph, conditional edges, loops)
-- **LangChain** with **Groq**: `llama-3.3-70b-versatile` for the agents, `llama-3.1-8b-instant` for injection classification
+- **LangChain** with **Groq**: `openai/gpt-oss-120b` for the agents, `openai/gpt-oss-20b` for injection classification (model IDs are set in Step 2)
 - **FAISS** vector store with `paraphrase-multilingual-MiniLM-L12-v2` embeddings (English and Arabic)
 - **pypdf**, **python-pptx** and **python-docx** for document loading
 - **Gradio** for the web interface
