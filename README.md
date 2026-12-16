@@ -21,6 +21,8 @@ Course Buddy indexes the course files and exposes two features through a web int
 - **Explain a Topic.** A pipeline of agents plans the topic, writes an explanation for each sub-point from the retrieved material, and verifies each explanation against its sources before returning a structured study guide.
 - **Ask a Question.** A conversational agent answers free-form questions from the course material, with references to the file and page or slide, and states clearly when a question falls outside the course.
 
+Both features accept English and Arabic input; requests are normalised to English search terms before retrieval, and responses are returned in the language of the request. A **Show references** toggle controls whether source citations are included.
+
 ### Why AI Agents
 
 A reliable explanation needs planning, retrieval, generation, verification and input/output safety. Assigning each responsibility to a dedicated agent keeps every prompt focused, lets one agent validate another's output, and makes each step observable and testable on its own.
