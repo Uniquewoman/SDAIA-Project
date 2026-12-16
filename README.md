@@ -6,7 +6,7 @@ A multi-agent study assistant built on Retrieval-Augmented Generation (RAG). It 
 
 Final project for the Advanced Agentic AI Systems Engineering program at SDAIA Academy ([@SDAIAAcademy](https://github.com/SDAIAAcademy)).
 
-Developed by **auniquedeveloper**.
+Developed by [**auniquedeveloper**](https://www.auniquedeveloper.com/).
 
 ---
 
@@ -190,7 +190,7 @@ To run locally instead of Colab, install the dependencies with `pip install -r r
 
 ## Author
 
-Developed by **auniquedeveloper** ([@Uniquewoman](https://github.com/Uniquewoman)).
+Developed by [**auniquedeveloper**](https://www.auniquedeveloper.com/) ([@Uniquewoman](https://github.com/Uniquewoman)).
 
 ## Acknowledgements
 
