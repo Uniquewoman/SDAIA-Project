@@ -1,0 +1,7 @@
+__pycache__/
+.ipynb_checkpoints/
+.env
+*.csv
+*.jsonl
+course_files/
+flagged/
