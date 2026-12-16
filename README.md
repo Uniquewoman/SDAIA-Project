@@ -62,7 +62,7 @@ flowchart LR
     O --> T[Tutor]
     O --> R[Reviewer]
     O --> C[Chatbot]
-    P --> V[(FAISS vector store)]
+    P --> V[(Hybrid index: FAISS + BM25)]
     T --> V
     C --> V
     P --> L[Groq: GPT-OSS 120B]
@@ -129,7 +129,8 @@ Results are exported to `test_results.csv`.
 
 - **LangGraph** for orchestration (state graph, conditional edges, loops)
 - **LangChain** with **Groq**: `openai/gpt-oss-120b` for the agents, `openai/gpt-oss-20b` for injection classification (model IDs are set in Step 2)
-- **FAISS** vector store with `paraphrase-multilingual-MiniLM-L12-v2` embeddings (English and Arabic)
+- **Hybrid retrieval**: FAISS semantic search (`paraphrase-multilingual-MiniLM-L12-v2`) combined with BM25 keyword search using reciprocal rank fusion
+- **Query normalisation**: requests in Arabic, misspelled or transliterated terms are rewritten into English course terminology before retrieval
 - **pypdf**, **python-pptx** and **python-docx** for document loading
 - **Gradio** for the web interface
 - **pandas** for logs and reports

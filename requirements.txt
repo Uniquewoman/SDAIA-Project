@@ -6,6 +6,7 @@ langgraph
 langchain-huggingface
 sentence-transformers
 faiss-cpu
+rank_bm25
 pypdf
 python-pptx
 python-docx
