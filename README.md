@@ -1,5 +1,7 @@
 # SDAIA Project: Course Buddy
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Uniquewoman/SDAIA-Project/blob/main/Course_Buddy.ipynb)
+
 A multi-agent study assistant built on Retrieval-Augmented Generation (RAG). It explains course topics and answers questions using only the course material, and every response cites its sources.
 
 Final project for the Advanced Agentic AI Systems Engineering program at SDAIA Academy ([@SDAIAAcademy](https://github.com/SDAIAAcademy)).
