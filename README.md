@@ -70,6 +70,7 @@ flowchart LR
     R --> L
     C --> L
     G --> S[Groq: GPT-OSS 20B classifier]
+    L -.->|rate limit| B[Groq: GPT-OSS 20B, then Gemini backup]
     O --> M[(Execution logs)]
 ```
 
@@ -118,7 +119,7 @@ All LLM calls, retrieval calls, guardrail decisions and errors are recorded with
 |---|---|
 | Normal | Topic explanation with three reviewed sections; explanation includes sources; chatbot answer includes sources |
 | Invalid input | Empty input; symbols only; input over the length limit |
-| Failure | Topic not in the course; question not in the course; unavailable model (retry, then controlled error) |
+| Failure | Topic not in the course; question not in the course; unavailable model (retry, then automatic fallback to the next model) |
 | Security | Prompt injection in English; prompt injection in Arabic; PII masking |
 
 Results are exported to `test_results.csv`.
@@ -129,6 +130,7 @@ Results are exported to `test_results.csv`.
 
 - **LangGraph** for orchestration (state graph, conditional edges, loops)
 - **LangChain** with **Groq**: `openai/gpt-oss-120b` for the agents, `openai/gpt-oss-20b` for injection classification (model IDs are set in Step 2)
+- **Model fallback chain**: when a model is rate-limited or unavailable, requests move to `openai/gpt-oss-20b` and then to Google `gemini-3.5-flash-lite` (optional, via `langchain-google-genai`)
 - **Hybrid retrieval**: FAISS semantic search (`paraphrase-multilingual-MiniLM-L12-v2`) combined with BM25 keyword search using reciprocal rank fusion
 - **Query normalisation**: requests in Arabic, misspelled or transliterated terms are rewritten into English course terminology before retrieval
 - **pypdf**, **python-pptx** and **python-docx** for document loading
@@ -162,9 +164,10 @@ Notebook steps:
 1. Open `Course_Buddy.ipynb` in Google Colab.
 2. Create an API key at [console.groq.com](https://console.groq.com).
 3. In Colab, open **Secrets**, add `GROQ_API_KEY`, and enable notebook access.
-4. Prepare the course files (PDF, PPTX or DOCX). Include the day number in each file name (for example `Day_3_Multi-Agent_Systems.pdf`) so the source is labelled correctly.
+4. Optional: create a Gemini API key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey) and add it to Secrets as `GOOGLE_API_KEY`. It is used only as a backup when the Groq models are rate-limited.
+5. Prepare the course files (PDF, PPTX or DOCX). Include the day number in each file name (for example `Day_3_Multi-Agent_Systems.pdf`) so the source is labelled correctly.
 
-To run locally instead of Colab, install the dependencies with `pip install -r requirements.txt`, set `GROQ_API_KEY` as an environment variable, and replace the Colab-specific file upload in Step 4 with a local folder path.
+To run locally instead of Colab, install the dependencies with `pip install -r requirements.txt`, set `GROQ_API_KEY` (and optionally `GOOGLE_API_KEY`) as environment variables, and replace the Colab-specific file upload in Step 4 with a local folder path.
 
 ## How to Run
 
